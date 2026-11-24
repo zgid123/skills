@@ -8,7 +8,7 @@
 
 ## Acceptance and verification
 
-<Observable outcomes, reproducible checks, environment, and expected results. Record execution results only after running checks.>
+<Observable outcomes, reproducible checks, environment, and expected results. The useful outcome must be verifiable at task completion without unfinished tasks; do not use a chore to split off an untestable feature layer. Record execution results only after running checks.>
 
 ## Dependencies and delivery
 

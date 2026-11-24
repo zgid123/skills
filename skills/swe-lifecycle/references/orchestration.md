@@ -19,7 +19,7 @@ The lead retains GitHub mutations, commit creation, and merge operations unless 
 
 In a shared workspace, assign each writable file to one agent at a time, including shared schemas, lockfiles, and change records. Use isolated worktrees when edits overlap and later integration is worthwhile; otherwise serialize them. Never overwrite another agent's or the user's work. The lead allocates shared document IDs and coordinates contract changes before dependent work resumes.
 
-For example, after an API contract is settled, backend and admin UI work can proceed separately. A reviewer can inspect the completed integration. If the UI requires an unresolved response shape, settle it first instead of having both agents invent it.
+For example, after an API contract is settled, backend and admin UI work can proceed as internal assignments within one complete behavior slice. These assignments are not separate completed delivery tasks when the behavior requires both; apply the [task-boundary rules](github-workflow.md#task-boundaries). A reviewer can inspect the completed integration. If the UI requires an unresolved response shape, settle it first instead of having both agents invent it.
 
 ## Resolve uncertainty
 

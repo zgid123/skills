@@ -4,11 +4,11 @@
 
 ## Purpose and scope
 
-<Problem, intended behavior, boundaries, affected components, and relevant requirement/design/change links.>
+<Problem, complete behavior slice, boundaries, all components needed to exercise it, and relevant requirement/design/change links. Keep dependent database/backend/UI steps within this task when they cannot deliver testable behavior separately.>
 
 ## Acceptance and verification
 
-<Reference REQ AC IDs with a brief behavior summary. Add only task-specific criteria and checks, including relevant failure/boundary cases. Distinguish planned checks from actual results.>
+<Reference REQ AC IDs with a brief behavior summary. Add only task-specific criteria and checks, including relevant failure/boundary cases. Specify the runnable entry point, prerequisites, actions or commands, and expected observable result available at task completion without unfinished sibling or later tasks. Isolated unit tests alone do not verify a feature slice. Distinguish planned checks from actual results.>
 
 ## Dependencies and delivery
 

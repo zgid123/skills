@@ -12,7 +12,7 @@
 
 ## Acceptance and verification
 
-<Correct result for the reproducer, regression coverage, relevant adjacent behavior, and planned checks. Separately record commands actually run, environment, results, and limits.>
+<Correct result for the reproducer, regression coverage, relevant adjacent behavior, and planned checks. The corrected behavior must be exercisable at task completion without unfinished tasks. Separately record commands actually run, environment, results, and limits.>
 
 ## Dependencies and delivery
 
