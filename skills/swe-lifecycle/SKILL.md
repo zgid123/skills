@@ -34,7 +34,7 @@ Use the skill's decision tree and recommendations, asking one question at a time
 | implement / fix | [Implementation](references/implementation.md) | relevant issue and existing/new change record |
 | sync-knowledge | [Knowledge management](references/knowledge-management.md) | knowledge, architecture, development-guide |
 | record-change | [Change records](references/change-records.md) | existing CHG or retrospective change-proposal |
-| finalize | [Implementation](references/implementation.md), [Validation](references/validation.md) | pull-request |
+| finalize | [Implementation](references/implementation.md), [GitHub workflow](references/github-workflow.md), [Validation](references/validation.md) | pull-request |
 
 Templates are Markdown files in [assets/](assets/); read the selected template before use. Apply relevant coding/testing skills for implementation.
 
@@ -49,6 +49,7 @@ Use `orchestrate` when the user requests coordinated agent work. It composes the
 - Each meaningful engineering change uses one CHG file grouped by its primary requirement, or by domain when no requirement applies. Sequence records within each group; link all affected requirements without duplicating cross-requirement changes. Append delivery evidence to its proposal instead of creating a separate changelog. Initial features and meaningful fixes can use retrospective records without fabricated proposals. Preserve existing historical records until migration is explicitly authorized.
 - GitHub owns milestones, tasks, dependencies, PRs, and delivery status. Do not maintain a parallel local issue database. Read existing work to avoid duplicates; remote writes require authorization covering that action.
 - Never merge a PR without one explicit user approval for that PR. Follow the [merge approval rule](references/github-workflow.md#commits-and-merge); implementation or PR creation authorization does not include merging.
+- For milestone delivery, create the milestone branch and milestone PR targeting the default branch first, open each completed task PR against the milestone PR's branch, update the milestone PR's Tasks section with each task PR once merged, and once all tasks are done and the milestone PR is approved for merge, squash merge it with a custom Conventional Commit using a short, concise description of the milestone. Follow [milestone and task PRs](references/github-workflow.md#milestone-and-task-prs) and [commits and merge](references/github-workflow.md#commits-and-merge).
 - Preserve stable IDs, approved intent, and completed history. Record deviations and approval; later work gets a new change record.
 - Do not claim tests, completion, causes, or historical behavior without evidence. A valid document or proposed design is not implementation proof.
 

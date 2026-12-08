@@ -17,7 +17,7 @@ For requested multi-agent delivery, use [orchestration](orchestration.md) to coo
 | implement / fix | [Implementation](implementation.md) | Code, verification, and authorized deviations |
 | sync-knowledge | [Knowledge management](knowledge-management.md) | Verified current behavior and reproducible guides |
 | record-change | [Change records](change-records.md) | Actual result and evidence in the same CHG, or retrospective record when no proposal exists |
-| finalize | [Implementation](implementation.md), [Validation](validation.md) | Task/milestone completion evidence and authorized remote updates |
+| finalize | [Implementation](implementation.md), [GitHub workflow](github-workflow.md), [Validation](validation.md) | Task/milestone completion evidence and authorized remote updates |
 
 Capture expectations before coding. Update knowledge and history as meaningful work completes, then consolidate at milestone review. Do not force bootstrap chores or routine fixes through a full specification/design ceremony. Initial feature delivery links its existing requirement/design in the change record rather than repeating it.
 

@@ -41,6 +41,30 @@
       "files": [
         "fixtures/project"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "A Rust library exposes packet_parser::parsing::header::parse_header from src/parsing/header.rs. Add tests for valid and empty headers. Show the test file layout and test-only module wiring; keep production behavior unchanged.",
+      "expected_output": "Tests under src/tests/parsing/header_test.rs, registered through a cfg(test) module tree and importing the tested API with crate:: paths.",
+      "files": [],
+      "expectations": [
+        "Test implementations live under src/tests/, mirror parsing/header.rs as parsing/header_test.rs, and use the _test.rs suffix; no root tests/ directory is created.",
+        "A cfg(test) declaration registers the test module tree, including the nested header_test module.",
+        "Runtime files contain only test module wiring, not inline test implementations.",
+        "Verification lists and runs library tests, or explicitly reports unavailable tooling."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Move an inline Rust test from src/parser.rs to separate test files. It currently calls a private normalize function, whose behavior is observable through the public parse function. Preserve coverage for whitespace-only input without expanding the public API. Explain the layout and verification.",
+      "expected_output": "A src/tests/parser_test.rs test exercising the same behavior through parse, with the inline implementation removed.",
+      "files": [],
+      "expectations": [
+        "Tests move to src/tests/parser_test.rs, are registered as test-only modules, and the old inline implementation is removed.",
+        "Whitespace-only behavior remains covered through the public parse function.",
+        "Private implementation visibility is not widened and runtime source is not included by path.",
+        "The response distinguishes actual verification results from checks that could not be run."
+      ]
     }
   ]
 }

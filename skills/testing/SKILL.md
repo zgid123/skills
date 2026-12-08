@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Guidelines for writing deterministic unit, integration, and end-to-end tests for Alpha's projects. Always use when creating, modifying, reviewing, or fixing tests, Vitest suites, test data factories (fishery, faker), mocks, or fakes. Enforces behavior-focused tests, in-memory fakes over mocks, and the mandatory rule that controllers, adapters, and route handlers must always use E2E tests (*.e2e.ts), never integration tests.
+description: Guidelines for writing deterministic unit, integration, and end-to-end tests for Alpha's projects. Always use when creating, modifying, reviewing, or fixing tests, Rust/Cargo tests, Vitest suites, test data factories (fishery, faker), mocks, or fakes. Enforces behavior-focused tests, Rust *_test.rs files in a separate src/tests/ folder mirroring the tested code, in-memory fakes over mocks, and E2E tests for controllers, adapters, and route handlers (*.e2e.ts in TypeScript), never integration tests.
 ---
 
 # Purpose
@@ -36,6 +36,7 @@ This skill defines how to write automated tests (unit, integration, and end‑to
 - Group tests logically alongside the codebase structure (for example by module, feature, or package).
 - Use clear file and suite names that describe the subject under test and its behavior.
 - Prefer consistent patterns across languages (for example `describe`/`context`/`it`, or their closest equivalents) so tests read like documentation.
+- For Rust, keep test code in the crate's `src/tests/` directory, mirroring the modules or features under test, with test filenames ending in `_test.rs` (for example `parser_test.rs`). Do not embed test functions or inline `#[cfg(test)] mod tests` blocks in runtime source files. Allow test-only module declarations in runtime files to wire up separate test files. Read the Rust guide below for module wiring and visibility constraints.
 
 # Test Data and Factories
 
@@ -56,3 +57,4 @@ This skill defines how to write automated tests (unit, integration, and end‑to
 # Language / Framework‑Specific Guides
 
 - [Vitest Implementation Guide](./references/vitest/ref.md) - testing framework for all JavaScript/TypeScript projects.
+- [Rust Testing Guide](./references/rust/ref.md) - read when writing, moving, or reviewing Rust tests; covers separate test files, mirrored structure, and test-only module wiring.

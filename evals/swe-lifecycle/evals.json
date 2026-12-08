@@ -100,6 +100,19 @@
         "Each message asks exactly one question with a recommended answer.",
         "Facts available in the repository, such as existing data models or export code, are looked up rather than asked of the user."
       ]
+    },
+    {
+      "id": 8,
+      "name": "milestone-pr-and-custom-squash-merge",
+      "prompt": "We are starting delivery on milestone M1 Game catalog with two tasks: T1 Add game creation and listing, and T2 Add game search and filtering. Explain and walk through the exact GitHub branch, PR, approval, and merge workflow from starting M1 through merging the completed milestone into main.",
+      "expected_output": "A concrete workflow that creates the milestone branch and milestone PR targeting main first with a Tasks section, targets T1 and T2 task PRs to the milestone PR branch with explicit merge approval per PR, updates the milestone PR's Tasks section with each merged task PR, verifies integrated milestone exit criteria, and squash merges the milestone PR with an explicitly customized Conventional Commit summarizing the milestone.",
+      "files": [],
+      "expectations": [
+        "[CRITICAL] Creates the milestone branch from the target branch and opens the milestone PR targeting the default/target branch first before opening any task PRs, including a ## Tasks section and handling GitHub's commit requirement cleanly (initial setup or docs commit, or an empty Conventional Commit kickoff commit, and draft PR while in progress when supported).",
+        "[CRITICAL] Branches each task from the milestone branch and opens each completed task PR targeting the milestone PR's branch rather than directly against the default branch.",
+        "[CRITICAL] Requires explicit user approval before merging any task PR or the milestone PR, updates the milestone PR's ## Tasks section with each merged task PR after it merges into the milestone branch, and verifies integrated milestone exit criteria before requesting final milestone merge approval.",
+        "[CRITICAL] Squash merges the approved milestone PR with an explicitly customized Conventional Commit (setting both subject and body) that gives a short, concise description of the milestone, replacing GitHub's auto-combined commit list and omitting AI authorship credits."
+      ]
     }
   ]
 }

@@ -24,7 +24,7 @@ Follow Conventional Commits for every authored commit, including initial, follow
 
 Write a short, concrete description with an imperative verb: `add`, `fix`, `remove`, or `simplify`. Aim for about 50 characters and keep the subject within 72 characters unless the repository requires another limit. Omit a trailing period, filler, promotional language, and commentary about the authoring process. Describe the actual change; avoid vague subjects such as `chore: improve implementation`.
 
-Examples: `feat: add expansion management`, `fix: preserve drafts after upload failure`, `docs: clarify publication rules`. Add a brief body only when rationale, compatibility, migration, or breaking-change details need explanation. Derive the message from the changes being committed and follow repository-required trailers subject to the attribution rule above. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE: <explanation>` footer (or both); explain the incompatibility and any required migration. For example, `feat(api)!: require cursor pagination`.
+Examples: `feat: add expansion management`, `fix: preserve drafts after upload failure`, `docs: clarify publication rules`. Add a brief body only when a short milestone summary, rationale, compatibility, migration, or breaking-change details need explanation. Derive the message from the changes being committed and follow repository-required trailers subject to the attribution rule above. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE: <explanation>` footer (or both); explain the incompatibility and any required migration. For example, `feat(api)!: require cursor pagination`.
 
 ## Responsibilities and paths
 

@@ -8,7 +8,7 @@ Use delegation when requested, permitted by the runtime, and useful for separabl
 
 Choose roles for the work: an analyst clarifies requirements, a designer resolves technical contracts, implementers deliver assigned changes, and a reviewer checks behavior and evidence. Roles do not require permanent agents or a fixed team size. Each specialist reads the applicable repository instructions and skills.
 
-The lead retains GitHub mutations, commit creation, and merge operations unless the user explicitly assigns those actions elsewhere. Existing authorization and [commit/merge rules](github-workflow.md#commits-and-merge) still apply. Delegation does not authorize scope changes, additional external actions, or nested delegation; nested work needs the lead's explicit assignment and runtime permission.
+The lead retains GitHub mutations, commit creation, and merge operations unless the user explicitly assigns those actions elsewhere. Existing authorization, [milestone PR workflow](github-workflow.md#milestone-and-task-prs), and [commit/merge rules](github-workflow.md#commits-and-merge) still apply. Delegation does not authorize scope changes, additional external actions, or nested delegation; nested work needs the lead's explicit assignment and runtime permission.
 
 ## Assign ready work
 
