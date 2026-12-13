@@ -14,7 +14,7 @@ Run cases against the current skill and an unchanged snapshot of the previous ve
 
 The three writing fixtures are explicitly synthetic and self-contained. Their note IDs are supplied internal evidence, not real publications. Do not search for external references or invent bibliographic metadata to make their references look academic. For case 21, count the title, byline, headings, narrative, table cells, caption and table note, excluding only References. For case 22, count the memo title and body, excluding the editorial note and References.
 
-The bundled course-report DOCX examples use a chapter reset on the first table caption in chapter 2. Keep one reset point per chapter and caption sequence. LibreOffice 26.8 did not honor the `SEQ ... \s 1` reset during rendering, while the explicit `\r 1` reset produced the expected chapter caption numbers; evaluate field behavior in the renderer used by each run.
+In the bundled examples, refresh DANH MỤC BẢNG from the continuous Bảng caption sequence. Check every entry against its caption and final page, including the abbreviations table. After inserting a table, verify the subsequent entries and numbers update.
 
 ## Trigger evaluation
 
