@@ -26,10 +26,6 @@ def main():
         "No run has permission to contact GitHub or any remote. Outputs contain the run report and final repository snapshot.\n",
         encoding="utf-8",
     )
-    seed_names = {
-        1: "tiny-bootstrap", 2: "token-reuse-bug", 3: "rate-limit-feature",
-        4: "auth-migration", 5: "history-and-id-collision",
-    }
     for evaluation in eval_data["evals"]:
         name = evaluation["name"]
         directory = WORKSPACE / f"eval-{evaluation['id']}-{name}"
@@ -41,11 +37,14 @@ def main():
             "assertions": evaluation["expectations"],
         }
         (directory / "eval_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-        seed = SEEDS / seed_names[evaluation["id"]]
+        fixtures = evaluation["files"]
         for configuration in ("with_skill", "without_skill"):
             run_dir = directory / configuration / "run-1"
             (run_dir / "outputs").mkdir(parents=True)
-            shutil.copytree(seed, run_dir / "repo")
+            if fixtures:
+                shutil.copytree(SEEDS / Path(fixtures[0]).name, run_dir / "repo")
+            else:
+                (run_dir / "repo").mkdir()
     print(WORKSPACE)
 
 

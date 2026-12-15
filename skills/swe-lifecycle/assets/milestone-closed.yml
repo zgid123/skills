@@ -1,0 +1,19 @@
+name: Review released knowledge
+on:
+  milestone:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: write
+
+concurrency:
+  group: release-knowledge-${{ github.event.milestone.number }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    uses: ./.github/workflows/review-knowledge.yml
+    with:
+      milestone_number: ${{ github.event.milestone.number }}

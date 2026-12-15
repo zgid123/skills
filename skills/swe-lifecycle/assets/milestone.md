@@ -1,6 +1,6 @@
 # M<milestone number> <Delivery goal>
 
-<!-- Publish this as a native GitHub milestone description, with task issues assigned directly to the milestone. Do not also create a parent issue with identical scope. Use M0 Foundation for initial foundation work. Follow repository numbering and check existing milestones before publication. Publish only within authorization. GitHub owns delivery tracking. When delivery begins, create the milestone branch and milestone PR first so completed task PRs target it. Keep Goal, Scope, and Exit criteria; remove unused optional sections. -->
+<!-- Team mode: link the required Epic, keep detailed scope there and use PO production acceptance for exit. Staff knowledge follows closure. Solo mode: publish this as a native GitHub milestone description, with task issues assigned directly to the milestone. Do not also create a parent issue with identical scope. Use M0 Foundation for initial foundation work. Follow repository numbering and check existing milestones before publication. Publish only within authorization. GitHub owns delivery tracking. When delivery begins, create the milestone branch and milestone PR first so completed task PRs target it. Keep Goal, Scope, and Exit criteria; remove unused optional sections. -->
 
 ## Goal
 
@@ -13,7 +13,7 @@
 ## Exit criteria
 
 - <Observable integrated result and evidence required to establish completion.>
-- <Relevant checks, current knowledge/guides, and change history complete; no unresolved blocking work.>
+- <Required checks, technical guides and change evidence complete. Include PO production acceptance in team mode or current knowledge in solo mode.>
 
 ## References
 

@@ -6,6 +6,8 @@ For delegated work, follow [orchestration](orchestration.md). Task handoffs supp
 
 ## Implement or fix
 
+Team mode uses [engineering delivery](collaboration.md#engineering-delivery) for branch selection, task closure and verification. The branch prerequisite below applies to active milestone development. For production defects after merge, use the project's release fix path. During engineering completion, knowledge obligations below cover technical guidance and evidence. The PO accepts production separately and closure triggers the [staff knowledge PR](knowledge-management.md#team-release-review), including a milestone summary.
+
 For milestone work, ensure the milestone branch and milestone PR exist first before branching task work; follow [milestone and task PRs](github-workflow.md#milestone-and-task-prs).
 
 1. Inspect code and tests, establish scope and acceptance, and choose verification appropriate to risk. For bugs establish observed/expected behavior and a reproducer; label suspected causes until verified.
@@ -22,7 +24,7 @@ Unresolved required checks or criteria block completion unless explicitly remove
 
 ## Milestone completion
 
-Review the integrated workflow against milestone exit criteria, not just child issue status. Confirm required combined checks, current knowledge/navigation, reproducible testing/operations guidance, change history, and remaining limitations. Avoid a duplicate milestone history document when linked change records and GitHub evidence suffice.
+Review the integrated workflow against milestone exit criteria, not just child issue status. Confirm required combined checks, current knowledge/navigation, reproducible testing/operations guidance, change history, and remaining limitations. In solo mode avoid a duplicate milestone history document when linked change records and GitHub evidence suffice.
 
 Creation/update/closure of remote work must be within authorization and reflect actual state. Read back mutations. Preparing a PR does not merge it; completing a task does not establish milestone completion. Once all milestone tasks are merged into the milestone branch and the integrated workflow satisfies exit criteria, confirm the milestone PR's Tasks section lists every merged task PR and update the milestone PR (marking it ready for review if draft), present the PR, integrated verification results, and proposed custom squash commit message (a Conventional Commit with a short, concise description of the milestone) for explicit user approval, and squash merge with that custom commit once approved under [commits and merge](github-workflow.md#commits-and-merge).
 

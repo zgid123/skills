@@ -14,7 +14,7 @@ When adding or updating a skill, include its trigger in `AGENTS.md` and keep an 
 
 - [Principles](skills/principles/SKILL.md) - Apply YAGNI, pragmatic reuse, dependency discipline, readable code, and small cohesive changes across engineering tasks.
 - [Testing](skills/testing/SKILL.md) - Write focused, deterministic tests. Controllers, adapters, and route handlers use end-to-end tests.
-- [SWE Lifecycle](skills/swe-lifecycle/SKILL.md) - Coordinate requirements, design, GitHub delivery, implementation, verified knowledge, and durable history. Uses the standalone [Grilling](skills/grilling/SKILL.md) skill when user decisions need clarification. See the [usage guide and limitations](skills/swe-lifecycle/README.md) and [local evaluations](evals/swe-lifecycle/README.md).
+- [SWE Lifecycle](skills/swe-lifecycle/SKILL.md) - Coordinate solo delivery or team workflows across a plan repository and one or more engineering repositories, including stakeholder approvals, implementation and release knowledge. Uses the standalone [Grilling](skills/grilling/SKILL.md) skill when user decisions need clarification. See the [usage guide and limitations](skills/swe-lifecycle/README.md) and [local evaluations](evals/swe-lifecycle/README.md).
 
 ### Planning interviews
 

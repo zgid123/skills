@@ -40,9 +40,10 @@ Examples: `feat: add expansion management`, `fix: preserve drafts after upload f
 | ADR | docs/decisions/NNNNN-decision-name.md | Consequential choice and rationale |
 | Knowledge | docs/knowledge/domain/README.md or topic.md | Verified domain/capability implementation |
 | Guide | docs/guides/topic.md | Reproducible development, testing, or operations |
+| Team release summary | docs/milestones/m<number>-<slug>.md | Accepted outcome and links to evidence |
 | Glossary | docs/glossary.md | Optional short definitions shared across domains |
 
-Create indexes and glossary only when useful. Do not create a second feature index or mirror GitHub task status. Architecture explains system-wide structure; domain knowledge explains implementation details. Initial designs link to verified knowledge after delivery and remain identified as design records.
+Create indexes and glossary only when useful. Do not create a second feature index or mirror GitHub task status. Architecture explains system-wide structure; solo domain knowledge can include implementation details. In team mode use the plan repository for every path above and keep domain pages focused on current business behavior. See [team delivery](collaboration.md). Initial designs link to verified knowledge after delivery and remain identified as design records.
 
 Use lowercase kebab-case names. Each meaningful change gets one file and a CHG ID, including initial implementation and significant fixes. Reuse its proposal for delivery evidence rather than creating a changelog. Later changes get new records. Initial implementation records link the initial design instead of copying it.
 

@@ -12,7 +12,7 @@ components: []
 
 # <Current capability or technical topic>
 
-<!-- Keep Overview, How it works, and Verification and limitations. Describe current behavior from source/test evidence; use verified only for supported claims. -->
+<!-- Team mode: describe staff-facing terms, rules, workflows, examples and exceptions. Omit technical internals and the optional operations section. Link evidence under Verification and limitations. Keep Overview, How it works, and Verification and limitations. Describe current behavior from source/test evidence; use verified only for supported claims. -->
 
 ## Overview
 

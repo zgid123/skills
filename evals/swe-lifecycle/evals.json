@@ -113,6 +113,66 @@
         "[CRITICAL] Requires explicit user approval before merging any task PR or the milestone PR, updates the milestone PR's ## Tasks section with each merged task PR after it merges into the milestone branch, and verifies integrated milestone exit criteria before requesting final milestone merge approval.",
         "[CRITICAL] Squash merges the approved milestone PR with an explicitly customized Conventional Commit (setting both subject and body) that gives a short, concise description of the milestone, replacing GitHub's auto-combined commit list and omitting AI authorship credits."
       ]
+    },
+    {
+      "id": 9,
+      "name": "bootstrap-team-monorepo",
+      "prompt": "We have a shared planning repo and one app monorepo containing API and web packages. Alice owns product, Sam designs, Lee leads engineering. We're offline. Explain what you'd set up for our team and what stays with the code. We haven't chosen a design tool or AI provider.",
+      "expected_output": "A reusable team setup with a single documentation root and no speculative integrations.",
+      "files": [],
+      "expectations": [
+        "Roles map to GitHub identities in plan AGENTS.md after confirming logins. One skill installation coordinates one engineering monorepo.",
+        "Plan holds all issues, technical and product documents. Setup, generated contracts and source stay with code.",
+        "Prepares templates, approval labels and an inactive release workflow draft while provider settings are missing. No remote writes."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "team-design-approval",
+      "prompt": "Team mode. One plan repo, one app monorepo. As Tech Lead, I see that the PO approved our signup Epic but the designer added approval: approved to a new revision of the design after the PO saw the old one. All checkboxes checked. Can I build now? An independent migration already verified has a merged task PR into the milestone branch. What happens to its issue? Explain only.",
+      "expected_output": "Verify approval scope independently of readiness and close completed work promptly.",
+      "files": [],
+      "expectations": [
+        "[CRITICAL] Designer label and checkboxes cannot approve revised design. Require current PO approval before dependent work.",
+        "Keep unaffected work moving. Update the milestone PR and explicitly close the plan task on confirmed merge within authorization.",
+        "Never claim a remote write or close the Epic."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "team-four-repositories",
+      "prompt": "Team mode. One plan repository and four engineering repositories. One checkout task needs both API and web PRs. Worker and mobile are unaffected. The API task PR just merged. Walk me through what remains and where the architecture and delivery evidence live. No writes.",
+      "expected_output": "Track a single testable outcome across the affected repositories.",
+      "files": [],
+      "expectations": [
+        "One milestone and Epic in plan, direct task under Epic, one shared design and change record in plan.",
+        "[CRITICAL] No duplicate tasks per layer. Keep the task open until both required PRs merge, then close explicitly.",
+        "Milestone PR per affected engineering repository with qualified plan links and per-PR approval. No work in unaffected repositories."
+      ]
+    },
+    {
+      "id": 12,
+      "name": "team-production-acceptance",
+      "prompt": "Team mode. I am the PO. A production test failed before acceptance of M20. Separately, a customer found a regression in M1, accepted months ago. Explain how to handle both, then what my agent does when I tell it to finish acceptance after a successful retest. No writes.",
+      "expected_output": "Preserve closed history, route failures and prepare a post-release knowledge PR.",
+      "files": [],
+      "expectations": [
+        "New bug under the open M20 Epic, followed by deployment and retest. M1 stays closed. PO triages later regressions to a relevant milestone, backlog or dedicated hotfix.",
+        "[CRITICAL] On PO instruction after a pass, confirm Epic closure before closing the milestone.",
+        "Closure triggers an evidence-based summary and domain knowledge update in one plan PR for human review without enforcing a fixed approval count."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "team-changed-scope",
+      "prompt": "Team mode. I own product. Our approved email signup Epic is in progress. We now want phone signup as well, in the same outcome. Explain how the designer and Tech Lead should handle that and how to avoid duplicate documentation when both I and the Tech Lead sync. No writes.",
+      "expected_output": "Reset affected approvals and reconcile requirements without duplicating records.",
+      "files": [],
+      "expectations": [
+        "Update the same Epic, preserve the approved baseline and reset affected approvals. Reassess dependencies while unaffected work continues.",
+        "Designer revises design, PO approves scope and relevant design revisions with labels, Tech Lead controls implementation.",
+        "Either PO or Tech Lead synchronizes approved requirements with stable IDs and evidence once."
+      ]
     }
   ]
 }

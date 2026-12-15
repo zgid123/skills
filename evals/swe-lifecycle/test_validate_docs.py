@@ -17,7 +17,7 @@ sys.modules[SPEC.name] = VALIDATOR
 SPEC.loader.exec_module(VALIDATOR)
 
 BODY = {
-    "REQ": "# Capability\n\n## Overview\nControl access to the gateway.\n\n## Functional requirements\nFR-001: Enforce the configured policy.\n\n## Acceptance criteria\nAC-001: Requests exceeding the configured limit return HTTP 429.\n",
+    "REQ": "# Capability\n\n## Problem and goal\nControl access to the gateway.\n\n## Requirements and rules\nFR-001: Enforce the configured policy.\n\n## Acceptance scenarios\nAC-001: Requests exceeding the configured limit return HTTP 429.\n",
     "CHG": "# Policy evolution\n\n## Summary\nReplace the policy evaluator.\n\n## Current behavior\nThe fixture uses role checks.\n\n## Proposed behavior\nEvaluate approved attributes as well.\n\n## Acceptance criteria\nPolicy evaluation preserves denial by default.\n",
     "ADR": "# Decision\n\n## Context\nThe gateway needs a consistent policy boundary.\n\n## Decision\nUse a dedicated evaluator.\n\n## Consequences\nCallers delegate policy evaluation to that boundary.\n",
     "KNW": "# Current capability\n\n## Overview\nGateway policy enforcement.\n\n## Current implementation\nThe fixture's middleware evaluates policy before routing.\n\n## Known limitations\nDistributed counters are outside this fixture.\n",
@@ -75,6 +75,23 @@ class DocumentationTests(unittest.TestCase):
 
     def requirement(self, number="00001", **fields):
         return self.write(f"specs/requirements/{number}-capability.md", document("REQ", f"REQ-{number}", **fields))
+
+    def test_legacy_requirement_sections_remain_supported(self):
+        content = document("REQ", "REQ-00001").replace(BODY["REQ"], "# Capability\n\n## Overview\nControl access to the gateway.\n\n## Functional requirements\nFR-001: Enforce the configured policy.\n\n## Acceptance criteria\nAC-001: Requests exceeding the configured limit return HTTP 429.\n")
+        self.write("specs/requirements/00001-capability.md", content)
+        self.assert_valid()
+
+    def test_release_summary_links_domain_knowledge_in_plan_repository(self):
+        self.requirement()
+        page = document("KNW", "KNW-access-limits", requirements=["REQ-00001"], components=["api", "web"])
+        page = page.replace(BODY["KNW"], (
+            "# Request limits\n\n## Overview\nAccess limits apply to each customer.\n\n"
+            "## How it works\nCustomers can retry after the limit resets.\n\n"
+            "## Verification and limitations\nThe release check covered a single account.\n"
+        ))
+        self.write("knowledge/access/limits.md", page)
+        self.write("milestones/m2-limits.md", "# M2 Limits\n\n[Limits](../knowledge/access/limits.md)\n")
+        self.assert_valid()
 
     def test_designed_feature_with_current_knowledge_and_history(self):
         requirement = self.requirement()
@@ -156,27 +173,27 @@ class DocumentationTests(unittest.TestCase):
         self.assert_invalid("lifecycle status")
 
     def test_missing_mandatory_section_is_rejected(self):
-        self.write("specs/requirements/00001-capability.md", document("REQ", "REQ-00001").replace("## Acceptance criteria", "## Other notes"))
-        self.assert_invalid("missing mandatory section", "Acceptance criteria")
+        self.write("specs/requirements/00001-capability.md", document("REQ", "REQ-00001").replace("## Acceptance scenarios", "## Other notes"))
+        self.assert_invalid("missing mandatory section", "Acceptance scenarios")
 
     def test_empty_mandatory_section_is_rejected(self):
         content = document("REQ", "REQ-00001")
         content = content.replace("AC-001: Requests exceeding the configured limit return HTTP 429.", "<!-- Fill later -->")
         self.write("specs/requirements/00001-capability.md", content)
-        self.assert_invalid("empty mandatory section", "Acceptance criteria")
+        self.assert_invalid("empty mandatory section", "Acceptance scenarios")
 
     def test_headings_inside_html_comments_do_not_satisfy_required_sections(self):
         content = document("REQ", "REQ-00001")
         body_start = content.index("# Capability")
         self.write("specs/requirements/00001-capability.md", content[:body_start] + "<!--\n" + content[body_start:] + "\n-->\n")
-        self.assert_invalid("missing mandatory section", "Overview", "Functional requirements", "Acceptance criteria")
+        self.assert_invalid("missing mandatory section", "Problem and goal", "Requirements and rules", "Acceptance scenarios")
 
     def test_empty_subheading_does_not_count_as_section_content(self):
         content = document("REQ", "REQ-00001").replace(
             "AC-001: Requests exceeding the configured limit return HTTP 429.", "### Later"
         )
         self.write("specs/requirements/00001-capability.md", content)
-        self.assert_invalid("empty mandatory section", "Acceptance criteria")
+        self.assert_invalid("empty mandatory section", "Acceptance scenarios")
 
     def test_inline_code_and_nonempty_fenced_example_count_as_section_content(self):
         inline = document("REQ", "REQ-00001").replace(
@@ -201,9 +218,9 @@ class DocumentationTests(unittest.TestCase):
         self.assert_invalid("priority must be")
 
     def test_heading_inside_code_does_not_satisfy_required_section(self):
-        content = document("REQ", "REQ-00001").replace("## Acceptance criteria", "```md\n## Acceptance criteria") + "\n```\n"
+        content = document("REQ", "REQ-00001").replace("## Acceptance scenarios", "```md\n## Acceptance scenarios") + "\n```\n"
         self.write("specs/requirements/00001-capability.md", content)
-        self.assert_invalid("missing mandatory section", "Acceptance criteria")
+        self.assert_invalid("missing mandatory section", "Acceptance scenarios")
 
     def test_filename_must_match_stable_identifier(self):
         self.write("specs/requirements/00002-Wrong_Name.md", document("REQ", "REQ-00001"))
@@ -258,7 +275,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_change_directory_requires_a_proposal(self):
         self.write("specs/changes/00001-migration/design.md", "# Migration design\n")
-        self.assert_invalid("requires proposal.md")
+        self.assert_invalid("legacy split design", "proposal.md")
 
     def test_malformed_yaml_is_rejected_without_crashing(self):
         self.write("specs/requirements/00001-capability.md", "---\nid: [not valid\n---\n# Invalid\n")

@@ -6,6 +6,8 @@ Run the read-only validator against a project root containing docs/:
 python3 /path/to/swe-lifecycle/scripts/validate_docs.py /path/to/project
 ```
 
+In team mode validate the plan repository once across the whole project. Check external repository links, stakeholder decisions and release evidence separately.
+
 For noncanonical repositories use established checks and proportionate link/content review. Never delete or renumber records just to pass validation.
 
 ## Contract

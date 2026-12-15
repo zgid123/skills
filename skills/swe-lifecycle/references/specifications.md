@@ -4,6 +4,8 @@ Read [conventions](conventions.md) for document responsibilities, metadata, and 
 
 ## Discover and specify
 
+In team mode follow [team approval](collaboration.md#discovery-and-approval) before recording approved requirements. Link approved UX deliverables separately from technical designs. The Tech Lead owns technical choices and the PO decides changes to user-visible scope.
+
 1. Read existing requirements, knowledge, architecture, source, and task context. Reuse stable capability requirements instead of creating one for each implementation change.
 2. Apply the [missing-context rule](../SKILL.md#missing-context-at-any-stage). Investigate available facts, then use the installed grilling skill for unresolved user decisions about actors, goals, boundaries, rules, failure cases, and acceptance.
 3. Capture expected behavior before implementation. Use Problem and goal, Requirements and rules, and Acceptance scenarios as the core. Optional user stories express who needs what and why; do not repeat their purpose in several sections.

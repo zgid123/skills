@@ -2,6 +2,14 @@
 
 Load [SKILL.md](SKILL.md) through your agent environment. The skill uses local repository access and Python for read-only documentation validation; connected GitHub tools or an authenticated CLI are needed only for authorized remote work.
 
+## Collaboration modes
+
+Existing projects use solo mode. For team projects install the skill in the plan repository alongside grilling. Start with [bootstrap](references/bootstrap.md) for an AGENTS.md example and the [role guide](references/stakeholders.md). The [team workflow](references/collaboration.md) uses one engineering monorepo by default and supports additional repositories without duplicating documents. All milestones, issues and lifecycle docs live in the plan repository. Code and code-specific instructions stay local.
+
+A PO can ask “Help me define a subscription milestone”, a designer can ask “What needs design for this Epic?” and a Tech Lead can ask “Plan engineering work for this approved Epic”. Each uses their own authenticated access. Role instructions do not change GitHub permissions.
+
+After production acceptance, the [release workflow](references/knowledge-management.md#team-release-review) opens a plan documentation PR for human review. The bundled event template requires a project-specific AI job and credentials before deployment.
+
 ## Workflow
 
 Discover and specify expectations, design proportionately, plan milestones/tasks, implement and verify, update current knowledge, and preserve change history. Use only relevant stages. Templates stay short; add detail for real complexity rather than filling every heading.
@@ -26,7 +34,6 @@ Assets contain project, requirement, change-proposal, technical-design, architec
 
 ```sh
 python3 /path/to/swe-lifecycle/scripts/validate_docs.py /path/to/project
-python3 -m unittest discover -s /path/to/swe-lifecycle/scripts/__tests__ -p 'test_*.py'
 ```
 
-Tests use disposable local fixtures and never create GitHub work. Structural validation cannot prove approval, test execution, implementation accuracy, or historical preservation. Review those separately. Installing/updating the skill does not migrate a project's documents or authorize remote publication.
+In the skills source repository run `python3 -m unittest discover -s evals/swe-lifecycle -v`. Tests use disposable local fixtures and never create GitHub work. Structural validation cannot prove approval, test execution, implementation accuracy, or historical preservation. Review those separately. Installing/updating the skill does not migrate a project's documents or authorize remote publication.
